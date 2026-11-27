@@ -1,5 +1,6 @@
 /* ---------- Кольори (світла тема) ---------- */
 :root {
+    color-scheme: light dark;
     --bg: #ffffff;
     --sidebar-bg: #f7f7f5;
     --surface: #ffffff;
@@ -46,6 +47,9 @@
 
 /* ---------- Основа ---------- */
 * { box-sizing: border-box; }
+
+/* Тонка смуга прокрутки в кольорах теми */
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 
 html, body {
     margin: 0;
