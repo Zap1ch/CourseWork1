@@ -29,9 +29,10 @@ export async function initVectorStore() {
         for (const file of files) {
             if (path.extname(file).toLowerCase() === ".txt") {
                 const text = fs.readFileSync(path.join(KNOWLEDGE_DIR, file), "utf8");
-                const docs = await splitter.createDocuments([text]);
+                // Кожен фрагмент пам'ятає свій файл
+                const docs = await splitter.createDocuments([text], [{ source: file }]);
                 allDocs.push(...docs);
-                console.log(`[RAG] Прочитано: ${file}`);
+                console.log(`[RAG] Прочитано: ${file} (фрагментів: ${docs.length})`);
             }
         }
 
@@ -52,8 +53,16 @@ export async function searchContext(query, count = 5) {
     if (!vectorStore) return "";
 
     try {
-        const results = await vectorStore.similaritySearch(query, count);
-        return results.map(doc => doc.pageContent).join("\n");
+        const results = await vectorStore.similaritySearchWithScore(query, count);
+
+        // Лог: файл-джерело, схожість і початок фрагмента
+        console.log(`[RAG] Пошук контексту для ідеї: "${query.slice(0, 80)}..."`);
+        results.forEach(([doc, score], i) => {
+            const preview = doc.pageContent.replace(/\s+/g, " ").slice(0, 150);
+            console.log(`[RAG] ${i + 1}) ${doc.metadata.source} | схожість ${score.toFixed(3)} | "${preview}..."`);
+        });
+
+        return results.map(([doc]) => doc.pageContent).join("\n");
     } catch (err) {
         console.error("[RAG] Помилка пошуку:", err.message);
         return "";
