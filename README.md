@@ -340,13 +340,13 @@ Api__BaseUrl=http://<IP Windows>:3000/ dotnet run --project src/Web --urls http:
 
 ![Результат аналізу NABC](docs/screenshots/nabc-result.png)
 
-Один акаунт в обох клієнтах (зліва Blazor, справа React):
-
-![Один акаунт в обох клієнтах](docs/screenshots/two-clients.png)
-
 Сторінка «Усі ідеї» зі списком ідей користувача:
 
 ![Сторінка «Усі ідеї»](docs/screenshots/ideas-list.png)
+
+Один акаунт в обох клієнтах (зліва Blazor, справа React):
+
+![Один акаунт в обох клієнтах](docs/screenshots/two-clients.png)
 
 Blazor-клієнт на телефоні і в Linux (WSL):
 
